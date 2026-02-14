@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evelyn Moore - Book Marketing Strategist helping authors get their books seen, read, and sold.">
+    <meta name="keywords" content="book marketing, author marketing, book launch strategy, Amazon KDP optimization, author branding">
+    <title>Evelyn Moore | Book Marketing Strategist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES (THEMES)
+        ============================================ */
+        :root {
+            --transition-speed: 0.4s;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a2e;
+            --bg-card: #16162a;
+            --bg-card-hover: #1e1e3a;
+            --bg-glass: rgba(18, 18, 26, 0.85);
+            --text-primary: #f0f0f5;
+            --text-secondary: #b0b0c0;
+            --text-muted: #707088;
+            --accent-primary: #c9a84c;
+            --accent-secondary: #e8c84c;
+            --accent-glow: rgba(201, 168, 76, 0.3);
+            --accent-subtle: rgba(201, 168, 76, 0.08);
+            --border-color: rgba(201, 168, 76, 0.15);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --gradient-hero: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+            --gradient-accent: linear-gradient(135deg, #c9a84c, #e8c84c);
+            --gradient-card: linear-gradient(145deg, #16162a, #1e1e3a);
+            --overlay: rgba(10, 10, 15, 0.92);
+            --scrollbar-track: #12121a;
+            --scrollbar-thumb: #c9a84c;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #faf9f6;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f5f0e8;
+            --bg-card: #ffffff;
+            --bg-card-hover: #fdf8ef;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a5a;
+            --text-muted: #8a8a9a;
+            --accent-primary: #b8942e;
+            --accent-secondary: #9a7a20;
+            --accent-glow: rgba(184, 148, 46, 0.2);
+            --accent-subtle: rgba(184, 148, 46, 0.06);
+            --border-color: rgba(184, 148, 46, 0.2);
+            --border-subtle: rgba(0, 0, 0, 0.06);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --gradient-hero: linear-gradient(135deg, #faf9f6 0%, #f5f0e8 50%, #faf9f6 100%);
+            --gradient-accent: linear-gradient(135deg, #b8942e, #d4aa34);
+            --gradient-card: linear-gradient(145deg, #ffffff, #fdf8ef);
+            --overlay: rgba(250, 249, 246, 0.92);
+            --scrollbar-track: #f5f0e8;
+            --scrollbar-thumb: #b8942e;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+        ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+        .stagger-7 { transition-delay: 0.7s; }
+
+        /* ============================================
+           PARTICLE BACKGROUND
+        ============================================ */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all var(--transition-speed);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px var(--shadow-color);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            transform: rotate(180deg);
+        }
+
+        /* Mobile Menu */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .nav-hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--gradient-hero);
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: heroGlow 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(50px, -30px) scale(1.1); opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: var(--accent-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 32px;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            color: var(--text-primary);
+        }
+
+        .hero-title .highlight {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: #0a0a0f;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-subtle);
+            transform: translateY(-3px);
+        }
+
+        .btn-arrow {
+            transition: transform 0.3s;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Hero scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounceDown 2s infinite;
+        }
+
+        .scroll-indicator .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent-primary), transparent);
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ============================================
+           SECTION STYLES
+        ============================================ */
+        section {
+            padding: 120px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 72px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 1px;
+            background: var(--accent-primary);
+            opacity: 0.4;
+        }
+
+        .section-label::before { right: calc(100% + 14px); }
+        .section-label::after { left: calc(100% + 14px); }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Section divider */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-accent);
+            margin: 24px auto;
+            border-radius: 3px;
+        }
+
+        /* ============================================
+           PROBLEM / SOLUTION SECTION
+        ============================================ */
+        .problem-section {
+            background: var(--bg-secondary);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .problem-card, .solution-card {
+            padding: 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .problem-card {
+            background: var(--bg-primary);
+        }
+
+        .solution-card {
+            background: var(--gradient-card);
+            border-color: var(--border-color);
+        }
+
+        .problem-card h3, .solution-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .problem-card h3 .icon { color: #e74c3c; font-size: 1.6rem; }
+        .solution-card h3 .icon { color: var(--accent-primary); font-size: 1.6rem; }
+
+        .problem-card p, .solution-card p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .problem-list, .solution-list {
+            margin-top: 20px;
+        }
+
+        .problem-list li, .solution-list li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .problem-list li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .solution-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+        ============================================ */
+        .about-section {
+            background: var(--bg-primary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 16px;
+            background: var(--gradient-card);
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image-placeholder .placeholder-icon {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            opacity: 0.6;
+        }
+
+        .about-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .about-image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 16px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .about-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            margin-top: 36px;
+            color: var(--text-primary);
+        }
+
+        .about-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            line-height: 1.85;
+            font-weight: 300;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .about-value-card {
+            padding: 24px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s;
+        }
+
+        .about-value-card:hover {
+            border-color: var(--border-color);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px var(--shadow-color);
+        }
+
+        .about-value-card .value-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .about-value-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--accent-primary);
+        }
+
+        .about-value-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           SERVICES SECTION
+        ============================================ */
+        .services-section {
+            background: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 44px 36px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .service-card:hover {
+            border-color: var(--border-color);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px var(--shadow-color);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-number {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            opacity: 0.12;
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            line-height: 1;
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .service-card > p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .service-features {
+            margin-top: 12px;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .service-features li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-size: 0.55rem;
+            top: 13px;
+        }
+
+        .service-card-full {
+            grid-column: 1 / -1;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            text-align: center;
+            padding: 60px 48px;
+        }
+
+        .service-card-full h3 {
+            font-size: 1.8rem;
+        }
+
+        .service-card-full p {
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Pricing note */
+        .pricing-note {
+            text-align: center;
+            margin-top: 60px;
+            padding: 48px;
+            background: var(--gradient-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .pricing-note h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .pricing-note p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 24px;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           HOW IT WORKS SECTION
+        ============================================ */
+        .process-section {
+            background: var(--bg-primary);
+        }
+
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 36px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-primary), transparent);
+            opacity: 0.3;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 36px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .process-step:last-child { margin-bottom: 0; }
+
+        .step-number {
+            width: 72px;
+            height: 72px;
+            min-width: 72px;
+            border-radius: 50%;
+            background: var(--gradient-card);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s;
+        }
+
+        .process-step:hover .step-number {
+            background: var(--gradient-accent);
+            color: #0a0a0f;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: scale(1.1);
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 12px;
+        }
+
+        .step-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Email benefits */
+        .email-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .email-benefit {
+            padding: 28px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .email-benefit:hover {
+            border-color: var(--border-color);
+            transform: translateY(-4px);
+        }
+
+        .email-benefit .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .email-benefit h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+
+        .email-benefit p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           FAQ SECTION
+        ============================================ */
+        .faq-section {
+            background: var(--bg-secondary);
+        }
+
+        .faq-grid {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            background: var(--bg-primary);
+        }
+
+        .faq-item:hover {
+            border-color: var(--border-color);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .faq-question {
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+            transition: color 0.3s;
+            gap: 16px;
+        }
+
+        .faq-question:hover { color: var(--accent-primary); }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: var(--accent-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+            transition: all 0.4s;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        padding 0.5s;
+            padding: 0 28px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 28px 24px;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        .contact-section {
+            background: var(--bg-primary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .contact-email-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 24px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+
+        .contact-email-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--shadow-color);
+        }
+
+        .contact-email-box .email-icon {
+            font-size: 2rem;
+        }
+
+        .contact-email-box .email-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+
+        .contact-email-box .email-address {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .contact-response {
+            padding: 20px;
+            background: var(--accent-subtle);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-primary);
+            margin-bottom: 32px;
+        }
+
+        .contact-response p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .contact-include h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .contact-include-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .contact-include-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 48px;
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 0.92rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23c9a84c' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        .footer-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-primary);
+            font-weight: 500;
+            margin-bottom: 32px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-email:hover { opacity: 0.8; }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--accent-primary); }
+
+        .footer-bottom {
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        /* ============================================
+           BACK TO TOP BUTTON
+        ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-accent);
+            color: #0a0a0f;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 40px var(--accent-glow);
+        }
+
+        /* ============================================
+           LOADING SCREEN
+        ============================================ */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.6s, visibility 0.6s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--accent-primary);
+            margin-bottom: 24px;
+            letter-spacing: 3px;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: var(--border-subtle);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            width: 0;
+            height: 100%;
+            background: var(--gradient-accent);
+            border-radius: 3px;
+            animation: loadBar 1.5s ease-in-out forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        /* ============================================
+           CURSOR (Desktop only)
+        ============================================ */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.2s, opacity 0.2s;
+            opacity: 0.6;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor.hover {
+            transform: scale(2);
+            opacity: 0.3;
+        }
+
+        /* ============================================
+           STATS BAR
+        ============================================ */
+        .stats-bar {
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background: var(--border-subtle);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* ============================================
+           CTA SECTION
+        ============================================ */
+        .cta-section {
+            background: var(--bg-tertiary);
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .cta-email-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            margin-top: 20px;
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .cta-email-display:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--shadow-color);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 300px 1fr;
+                gap: 50px;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stat-item:nth-child(2)::after { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 0; }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--overlay);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s;
+            }
+
+            .nav-links.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .hero { padding: 100px 0 60px; }
+            .hero-cta-group { flex-direction: column; align-items: center; }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image-wrapper {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 32px 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .stat-item::after { display: none !important; }
+
+            .stat-number { font-size: 2.2rem; }
+
+            .email-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline::before { left: 28px; }
+            .step-number { width: 56px; height: 56px; min-width: 56px; font-size: 1.1rem; }
+            .process-step { gap: 24px; }
+
+            .custom-cursor { display: none; }
+
+            .footer-links { gap: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            section { padding: 64px 0; }
+            .hero-badge { font-size: 0.72rem; padding: 6px 18px; }
+            .btn { padding: 14px 28px; font-size: 0.85rem; }
+            .problem-card, .solution-card { padding: 32px 24px; }
+            .service-card { padding: 32px 24px; }
+            .service-card-full { padding: 40px 24px; }
+            .pricing-note { padding: 32px 24px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         LOADING SCREEN
+    ============================================ -->
+    <div class="loader" id="loader">
+        <div class="loader-text">EVELYN MOORE</div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Particles -->
+    <div id="particles-container"></div>
+
+    <!-- ============================================
+         NAVIGATION
+    ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#hero" class="nav-logo">Evelyn <span>Moore</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about" onclick="closeNav()">About</a>
+                <a href="#services" onclick="closeNav()">Services</a>
+                <a href="#process" onclick="closeNav()">How It Works</a>
+                <a href="#faq" onclick="closeNav()">FAQ</a>
+                <a href="#contact" onclick="closeNav()">Contact</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+            </div>
+            <button class="nav-hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge reveal">Book Marketing Strategist</div>
+            <h1 class="hero-title reveal stagger-1">
+                Your Book Has a Reader.<br>
+                <span class="highlight">Let Me Help You Find Them.</span>
+            </h1>
+            <p class="hero-subtitle reveal stagger-2">
+                Right now, somewhere in the world, there is a reader searching for a book exactly like yours. They just don't know it exists yet. I help authors bridge that gap with strategic, results-driven book marketing.
+            </p>
+            <div class="hero-cta-group reveal stagger-3">
+                <a href="#contact" class="btn btn-primary">
+                    Start Your Journey
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#services" class="btn btn-secondary">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         STATS BAR
+    ============================================ -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal stagger-1">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">Authors Helped</div>
+                </div>
+                <div class="stat-item reveal stagger-2">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label">Genres Covered</div>
+                </div>
+                <div class="stat-item reveal stagger-3">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">Launches Managed</div>
+                </div>
+                <div class="stat-item reveal stagger-4">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PROBLEM / SOLUTION
+    ============================================ -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">The Reality</div>
+                <h2 class="section-title">Sound Familiar?</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">
+                    You wrote an incredible book. But incredible books don't sell themselves. Here's the gap I help you close.
+                </p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card reveal-left">
+                    <h3><span class="icon">✕</span> Where Most Authors Get Stuck</h3>
+                    <p>You published your book weeks or months ago. The initial excitement from friends and family has faded. Now the sales have slowed, the reviews are trickling, and your book is buried in Amazon's catalog where no reader will ever stumble upon it.</p>
+                    <ul class="problem-list">
+                        <li>Social media posts getting likes from friends but not converting to sales</li>
+                        <li>Amazon ranking sitting in the millions with almost zero visibility</li>
+                        <li>No clear marketing strategy or roadmap to follow</li>
+                        <li>Overwhelmed by contradictory marketing advice found online</li>
+                        <li>Money spent on ads with little to no return</li>
+                        <li>Feeling like the book just "isn't good enough" when the real issue is visibility</li>
+                    </ul>
+                </div>
+                <div class="solution-card reveal-right">
+                    <h3><span class="icon">✓</span> What Changes When You Work With Me</h3>
+                    <p>Imagine waking up to notifications showing new sales that came in overnight. Readers emailing you about how your book changed their life. Your Amazon ranking climbing higher every week.</p>
+                    <ul class="solution-list">
+                        <li>A personalized marketing strategy built specifically for your book and audience</li>
+                        <li>Amazon listing fully optimized for maximum visibility and conversions</li>
+                        <li>A growing email list of readers who are eager to buy your next book</li>
+                        <li>Social media presence that actually attracts and converts readers</li>
+                        <li>Strategic advertising campaigns that deliver real return on investment</li>
+                        <li>A professional author brand that makes you memorable and magnetic</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+    ============================================ -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">About Me</div>
+                <h2 class="section-title">The Strategist Behind the Brand</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper reveal-left">
+                    <div class="about-image-placeholder">
+                        <!-- REPLACE: Add your headshot image here -->
+                        <!-- <img src="your-headshot.jpg" alt="Evelyn Moore - Book Marketing Strategist"> -->
+                        <img src="Anderson 1.png" alt="Evelyn Moore - Book Marketing Strategist">
+                    </div>
+                </div>
+                <div class="about-content reveal-right">
+                    <h3>Where It All Started</h3>
+                    <p>I didn't grow up dreaming of becoming a marketer. I grew up dreaming of becoming a reader. From the time I was old enough to hold a book, I was hooked. Fiction, non-fiction, poetry, memoir. If it had pages and words, I wanted to devour it.</p>
+                    <p>Books were my first teachers. They taught me about the world, about people, about emotions I didn't even know I had. They opened doors to places I'd never been and introduced me to perspectives I'd never considered.</p>
+
+                    <h3>The Moment Everything Changed</h3>
+                    <p>The turning point came when I encountered an author who had written something truly special. A book that was beautifully written, deeply moving, and filled with insights that could genuinely change lives. But almost nobody was reading it.</p>
+                    <p>The book didn't have a quality problem. It had a visibility problem. I rolled up my sleeves, applied everything I knew about digital marketing, and watched as the book's sales transformed dramatically within weeks. That experience changed my life and showed me exactly what I was meant to do.</p>
+
+                    <h3>What I Believe</h3>
+                    <p>Marketing isn't about being salesy. It's about building a bridge between your book and the specific readers who will benefit from it most. It's about connection, not noise. It's about relevance, not volume. Every strategy I create starts with understanding who your reader is, where they are, and what message will resonate with them deeply enough to make them take action.</p>
+
+                    <div class="about-values">
+                        <div class="about-value-card reveal stagger-1">
+                            <div class="value-icon">🎯</div>
+                            <h4>Strategy First</h4>
+                            <p>Every action is intentional and aligned with your goals.</p>
+                        </div>
+                        <div class="about-value-card reveal stagger-2">
+                            <div class="value-icon">📊</div>
+                            <h4>Data Driven</h4>
+                            <p>Decisions backed by real numbers, not guesswork.</p>
+                        </div>
+                        <div class="about-value-card reveal stagger-3">
+                            <div class="value-icon">🤝</div>
+                            <h4>Genuine Care</h4>
+                            <p>Your success is personal to me. I'm invested.</p>
+                        </div>
+                        <div class="about-value-card reveal stagger-4">
+                            <div class="value-icon">💎</div>
+                            <h4>Radical Honesty</h4>
+                            <p>I tell you what you need to hear, not what you want to hear.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SERVICES SECTION
+    ============================================ -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Services</div>
+                <h2 class="section-title">Book Marketing Solutions That Deliver</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">
+                    Every service below has been developed based on years of experience and real-world results. These are proven, battle-tested strategies that have delivered tangible results for real authors with real books.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card reveal stagger-1">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">🚀</div>
+                    <h3>Strategic Book Launch Architecture</h3>
+                    <p>Your launch sets the tone for your book's entire future. I design launch strategies that treat your book release as the major event it deserves to be.</p>
+                    <ul class="service-features">
+                        <li>Pre-launch buzz and anticipation building</li>
+                        <li>Launch day execution with maximum impact</li>
+                        <li>Post-launch momentum sustainability</li>
+                        <li>ARC campaign setup and management</li>
+                        <li>Launch team coordination and partner outreach</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card reveal stagger-2">
+                    <div class="service-number">02</div>
+                    <div class="service-icon">📱</div>
+                    <h3>Reader Attraction Through Social Platforms</h3>
+                    <p>Transform your social media from a time-wasting chore into a reader-generating machine using my Value-First Visibility framework.</p>
+                    <ul class="service-features">
+                        <li>Platform selection and custom strategy</li>
+                        <li>Content architecture and monthly calendars</li>
+                        <li>BookTok and Bookstagram mastery</li>
+                        <li>Engagement strategy and community building</li>
+                        <li>Organic growth roadmap with real followers</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card reveal stagger-3">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">📦</div>
+                    <h3>Amazon Dominance Strategy</h3>
+                    <p>Turn Amazon from a frustrating mystery into your most powerful sales machine. I optimize every element so your book gets found and gets bought.</p>
+                    <ul class="service-features">
+                        <li>Advanced keyword research and implementation</li>
+                        <li>Book description transformation and copywriting</li>
+                        <li>Category optimization for maximum ranking</li>
+                        <li>Backend search term optimization</li>
+                        <li>Competitor intelligence and market analysis</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card reveal stagger-1">
+                    <div class="service-number">04</div>
+                    <div class="service-icon">📧</div>
+                    <h3>Reader Relationship Engine</h3>
+                    <p>Build the most valuable asset an author can own: a direct line to readers who love your work. No algorithm can take your email list away from you.</p>
+                    <ul class="service-features">
+                        <li>Email infrastructure setup and strategy</li>
+                        <li>Irresistible lead magnet development</li>
+                        <li>Welcome sequence architecture</li>
+                        <li>Newsletter strategy and content planning</li>
+                        <li>Launch email campaigns and segmentation</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card reveal stagger-2">
+                    <div class="service-number">05</div>
+                    <div class="service-icon">✨</div>
+                    <h3>Author Identity Architecture</h3>
+                    <p>In a sea of millions of books, your brand is what makes readers choose yours. I help you craft a brand identity that is authentic, magnetic, and impossible to forget.</p>
+                    <ul class="service-features">
+                        <li>Brand discovery and core identity development</li>
+                        <li>Brand positioning within your genre</li>
+                        <li>Author bio and tagline creation</li>
+                        <li>Brand voice guide and messaging framework</li>
+                        <li>Visual brand direction and consistency framework</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card reveal stagger-3">
+                    <div class="service-number">06</div>
+                    <div class="service-icon">🎯</div>
+                    <h3>Precision Book Advertising</h3>
+                    <p>Every dollar of your ad budget should work as hard as you do. I create laser-focused campaigns that reach the right readers with the right message.</p>
+                    <ul class="service-features">
+                        <li>Advertising strategy and campaign setup</li>
+                        <li>Advanced audience targeting and refinement</li>
+                        <li>Compelling ad copywriting</li>
+                        <li>Ongoing management and optimization</li>
+                        <li>Transparent ROI reporting and budget stewardship</li>
+                    </ul>
+                </div>
+
+                <!-- Service 7 - Full Width -->
+                <div class="service-card service-card-full reveal">
+                    <div class="service-icon">👑</div>
+                    <h3>The Complete Author Marketing System</h3>
+                    <p>For authors who want everything handled from start to finish. This all-inclusive system combines every service into a cohesive marketing ecosystem. You write. I market. We both win.</p>
+                    <ul class="service-features" style="display: inline-block; text-align: left; margin-top: 20px;">
+                        <li>Everything from Services 1 through 6, fully integrated</li>
+                        <li>Custom long-term marketing roadmap</li>
+                        <li>Monthly strategic updates via email</li>
+                        <li>Ongoing optimization and adaptation</li>
+                        <li>Priority email response within 12 to 24 hours</li>
+                        <li>Cross-channel integration for maximum impact</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pricing Note -->
+            <div class="pricing-note reveal">
+                <h3>Transparent, Custom Pricing</h3>
+                <p>Every author's situation is unique. I create custom quotes that reflect the specific scope and complexity of your project. No hidden fees. No surprise charges. The price I quote is the price you pay.</p>
+                <a href="#contact" class="btn btn-primary">
+                    Request a Custom Quote
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HOW IT WORKS SECTION
+    ============================================ -->
+    <section class="process-section" id="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">How It Works</div>
+                <h2 class="section-title">A Clear Path From First Email to Real Results</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">
+                    I've designed my process to be transparent, straightforward, and stress-free. Everything is handled through email for maximum accountability.
+                </p>
+            </div>
+
+            <div class="process-timeline">
+                <div class="process-step reveal">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>You Send Me an Email</h3>
+                        <p>Everything begins with a single email to evelynmoore243@gmail.com. Tell me about your book, your goals, and what you're looking for. Don't worry about having all the answers yet. Share what you can and we'll figure out the rest together.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>I Research and Respond</h3>
+                        <p>I personally read your email, research your book and genre, and send you a detailed, thoughtful response within 24 to 48 hours. Not a generic template. A genuine, informed reply with my initial assessment and recommendations.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>We Discuss the Details</h3>
+                        <p>Over the next several emails, we dive deeper into your goals, target audience, budget, and preferences. Every word of our conversation is documented, timestamped, and saved. No verbal agreements that can be misremembered.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>I Prepare Your Custom Proposal</h3>
+                        <p>I create a detailed proposal outlining the scope of work, deliverables, timeline, and transparent pricing. You review it at your own pace with zero pressure. Questions and revisions are always welcome.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h3>You Approve and We Begin</h3>
+                        <p>Once you're satisfied, you confirm via email and we officially start. I'll let you know exactly what I need from you during onboarding and make the process simple and painless.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-number">06</div>
+                    <div class="step-content">
+                        <h3>I Execute and Keep You Updated</h3>
+                        <p>I implement your marketing strategy and keep you informed with regular email updates. You'll always know what I'm working on, what's been completed, and what results we're seeing. You're never left in the dark.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Benefits -->
+            <div class="section-header reveal" style="margin-top: 80px;">
+                <div class="section-label">Why Email</div>
+                <h2 class="section-title" style="font-size: clamp(1.5rem, 3vw, 2rem);">Why Everything is Handled Through Email</h2>
+            </div>
+
+            <div class="email-benefits">
+                <div class="email-benefit reveal stagger-1">
+                    <div class="benefit-icon">📋</div>
+                    <h4>Full Documentation</h4>
+                    <p>Every conversation and agreement is recorded in writing forever.</p>
+                </div>
+                <div class="email-benefit reveal stagger-2">
+                    <div class="benefit-icon">🔒</div>
+                    <h4>Accountability</h4>
+                    <p>No forgotten promises. Everything is in black and white.</p>
+                </div>
+                <div class="email-benefit reveal stagger-3">
+                    <div class="benefit-icon">🕐</div>
+                    <h4>Flexibility</h4>
+                    <p>Read and respond on your own schedule. No meetings to coordinate.</p>
+                </div>
+                <div class="email-benefit reveal stagger-4">
+                    <div class="benefit-icon">🔍</div>
+                    <h4>Searchable</h4>
+                    <p>Find any conversation or detail instantly by searching your inbox.</p>
+                </div>
+                <div class="email-benefit reveal stagger-5">
+                    <div class="benefit-icon">💡</div>
+                    <h4>Thoughtful</h4>
+                    <p>Time to think carefully before responding leads to better communication.</p>
+                </div>
+                <div class="email-benefit reveal stagger-6">
+                    <div class="benefit-icon">🛡️</div>
+                    <h4>Protection</h4>
+                    <p>A complete, unalterable record protects both parties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FAQ SECTION
+    ============================================ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">FAQ</div>
+                <h2 class="section-title">Questions You Might Have</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">
+                    I want you to feel completely informed and confident. Here are answers to the most common questions authors ask.
+                </p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What services do you offer?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>I offer strategic book launch planning, social media marketing for authors, Amazon and KDP optimization, email marketing and list building, author branding and positioning, paid book advertising, and a complete all-inclusive marketing system. Each service is available individually or as part of a customized package.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What genres do you work with?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>I work with authors across every genre including fiction, non-fiction, romance, thriller, mystery, fantasy, science fiction, self-help, memoir, poetry, young adult, children's books, and more. If you write it, I can market it.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do you work with both self-published and traditionally published authors?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. I work with self-published, traditionally published, and hybrid authors. Each publishing path comes with unique challenges and opportunities, and I have experience navigating all of them.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How much do your services cost?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>I offer custom pricing based on your specific needs, goals, and project scope. Send me an email at evelynmoore243@gmail.com with details about your project and I'll provide a transparent, detailed quote with no hidden fees.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How do we communicate?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All communication is handled exclusively through email. This keeps everything documented, organized, and accountable. You'll always have a clear written record of every discussion, agreement, and update in your inbox.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How long does it take to see results?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>It depends on the service. Amazon optimization typically shows improvements within 2 to 4 weeks. Social media growth takes 2 to 3 months for meaningful traction. Paid advertising can produce results within the first 1 to 2 weeks. I always set realistic expectations upfront.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Can I hire you for just one service?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. Each service is available individually. You don't need to purchase a package. Many clients start with one service and expand as they see results.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What if I've tried marketing before and it didn't work?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>That's very common and usually means the strategy wasn't tailored to books specifically. As a book marketing specialist, I understand the unique dynamics of the publishing industry. Share your past experience with me and I'll help you identify what went wrong and create a better approach.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Can you guarantee my book will become a bestseller?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No honest marketer can guarantee bestseller status. What I guarantee is my full expertise, dedication, and effort applied to giving your book the strongest possible chance of success. If anyone promises you a guaranteed bestseller, that's a red flag.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What if my book hasn't been published yet?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>That's actually the ideal time to start. Pre-publication marketing allows us to build your audience, plan your launch, and set everything up for a strong debut. The earlier we start planning, the better your results will be.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What if I have a limited budget?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Don't let budget concerns stop you from reaching out. I work with authors at various budget levels and can help you prioritize the services that will have the greatest impact within your financial constraints.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do you offer refunds?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>I don't offer refunds once work has begun, as my services involve significant time, research, and expertise. However, I take extensive steps to ensure we're fully aligned before starting. My detailed proposal eliminates surprises and ensures your satisfaction.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How many clients do you take on at a time?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>I keep my client roster intentionally small to ensure each author receives my full attention and dedication. If my schedule is full, I'll let you know and add you to my priority waitlist.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do you help with writing, editing, or publishing?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No. I specialize exclusively in book marketing. I don't offer writing, editing, formatting, cover design, or publishing services. My expertise is focused entirely on helping you market and sell your book after it's written.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        I have a question not listed here. How can I reach you?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Send an email to evelynmoore243@gmail.com with your question. No question is too small or too basic. I'll respond within 24 to 48 hours with a thorough, thoughtful answer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA SECTION
+    ============================================ -->
+    <section class="cta-section reveal">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Your Book Has a Reader Out There Waiting For It</h2>
+                <p>Stop letting your book collect dust while lesser books get all the attention. It's time to do something about it. Send me an email and let's start building a strategy that changes the trajectory of your book and your author career.</p>
+                <a href="#contact" class="btn btn-primary">
+                    Let's Work Together
+                    <span class="btn-arrow">→</span>
+                </a>
+                <br>
+                <a href="mailto:evelynmoore243@gmail.com" class="cta-email-display">
+                    ✉ evelynmoore243@gmail.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+    ============================================ -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Contact</div>
+                <h2 class="section-title">Let's Start a Conversation About Your Book's Future</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <h3>Ready to Give Your Book the Marketing It Deserves?</h3>
+                    <p>If you've made it this far, something on this website resonated with you. Whatever brought you here, I'm glad you're considering reaching out. I read every single message personally and respond within 24 to 48 hours.</p>
+
+                    <div class="contact-email-box">
+                        <div class="email-icon">✉</div>
+                        <div>
+                            <div class="email-text">Email Me Directly</div>
+                            <a href="mailto:evelynmoore243@gmail.com" class="email-address">evelynmoore243@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-response">
+                        <p>I typically respond within 24 to 48 hours. Complete System clients receive priority responses within 12 to 24 hours.</p>
+                    </div>
+
+                    <div class="contact-include">
+                        <h4>What to Include in Your Message</h4>
+                        <ul class="contact-include-list">
+                            <li>Your name and a bit about yourself as an author</li>
+                            <li>Your book title, genre, and brief description</li>
+                            <li>Where your book is published or will be published</li>
+                            <li>What services you're interested in</li>
+                            <li>Your marketing goals and challenges</li>
+                            <li>Your budget range (if you have one in mind)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper reveal-right">
+                    <h3>Send Me a Message</h3>
+                    <p>Fill out the form below and your message will land directly in my inbox.</p>
+
+                    <!-- FORMSPREE CONTACT FORM -->
+                    <form action="https://formspree.io/f/maqdoejk" method="POST" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Your email address" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookTitle">Book Title</label>
+                                <input type="text" id="bookTitle" name="bookTitle" placeholder="Your book title (if applicable)">
+                            </div>
+                            <div class="form-group">
+                                <label for="genre">Genre</label>
+                                <input type="text" id="genre" name="genre" placeholder="e.g., Romance, Thriller, Self-Help">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Select a service</option>
+                                <option value="Book Launch Strategy">Strategic Book Launch Architecture</option>
+                                <option value="Social Media Marketing">Reader Attraction Through Social Platforms</option>
+                                <option value="Amazon Optimization">Amazon Dominance Strategy</option>
+                                <option value="Email Marketing">Reader Relationship Engine (Email Marketing)</option>
+                                <option value="Author Branding">Author Identity Architecture (Branding)</option>
+                                <option value="Paid Advertising">Precision Book Advertising</option>
+                                <option value="Complete System">The Complete Author Marketing System</option>
+                                <option value="Not Sure">Not Sure Yet / Need Guidance</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Tell Me About Your Book and Goals</label>
+                            <textarea id="message" name="message" placeholder="Share as much as you'd like about your book, your marketing challenges, and what you're hoping to achieve. The more I know, the better I can help." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                            Send Message
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Evelyn Moore</div>
+                <div class="footer-tagline">Book Marketing Strategist</div>
+                <a href="mailto:evelynmoore243@gmail.com" class="footer-email">
+                    ✉ evelynmoore243@gmail.com
+                </a>
+                <div class="footer-links">
+                    <a href="#hero">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#process">How It Works</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Evelyn Moore. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">↑</button>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // LOADING SCREEN
+        // ============================================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1800);
+        });
+
+        // ============================================
+        // THEME TOGGLE
+        // ============================================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const currentTheme = html.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                toggle.textContent = '☾';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                toggle.textContent = '☀';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const toggle = document.getElementById('themeToggle');
+            if (toggle) {
+                toggle.textContent = savedTheme === 'dark' ? '☀' : '☾';
+            }
+        })();
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function toggleNav() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeNav() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Navbar scroll effect
+        let lastScrollY = 0;
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollY = window.scrollY;
+
+            if (scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            lastScrollY = scrollY;
+        });
+
+        // ============================================
+        // SCROLL REVEAL ANIMATIONS
+        // ============================================
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            const windowHeight = window.innerHeight;
+
+            reveals.forEach(function(element) {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 120;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', function() {
+            setTimeout(revealOnScroll, 200);
+        });
+
+        // ============================================
+        // COUNTER ANIMATION
+        // ============================================
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-count]');
+
+            counters.forEach(function(counter) {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const elementTop = counter.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100 && !counter.classList.contains('counted')) {
+                    counter.classList.add('counted');
+                    let current = 0;
+                    const increment = target / 60;
+                    const suffix = counter.closest('.stat-item').querySelector('.stat-label').textContent.includes('Satisfaction') ? '%' : '+';
+
+                    const updateCounter = function() {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current) + suffix;
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + suffix;
+                        }
+                    };
+                    updateCounter();
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateCounters);
+
+        // ============================================
+        // FAQ ACCORDION
+        // ============================================
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(function(item) {
+                item.classList.remove('active');
+            });
+
+            // Open clicked one if it wasn't already active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // ============================================
+        // BACK TO TOP BUTTON
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ============================================
+        // CUSTOM CURSOR (Desktop Only)
+        // ============================================
+        if (window.innerWidth > 768) {
+            const cursor = document.getElementById('cursor');
+
+            document.addEventListener('mousemove', function(e) {
+                cursor.style.left = e.clientX - 10 + 'px';
+                cursor.style.top = e.clientY - 10 + 'px';
+            });
+
+            const hoverElements = document.querySelectorAll('a, button, .faq-question, .service-card, .about-value-card, .email-benefit');
+            hoverElements.forEach(function(el) {
+                el.addEventListener('mouseenter', function() {
+                    cursor.classList.add('hover');
+                });
+                el.addEventListener('mouseleave', function() {
+                    cursor.classList.remove('hover');
+                });
+            });
+        }
+
+        // ============================================
+        // FLOATING PARTICLES
+        // ============================================
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = window.innerWidth > 768 ? 30 : 15;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = Math.random() * 20 + 15 + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.opacity = Math.random() * 0.15 + 0.03;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ============================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // FORM SUBMISSION HANDLING
+        // ============================================
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.innerHTML = 'Sending... ⏳';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+
+                // Let Formspree handle the actual submission
+                setTimeout(function() {
+                    submitBtn.innerHTML = 'Message Sent! ✓';
+                    submitBtn.style.background = '#27ae60';
+
+                    setTimeout(function() {
+                        submitBtn.innerHTML = 'Send Message <span class="btn-arrow">→</span>';
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.background = '';
+                    }, 3000);
+                }, 2000);
+            });
+        }
+
+        // ============================================
+        // ACTIVE NAV LINK HIGHLIGHT
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+            let current = '';
+
+            sections.forEach(function(section) {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(function(link) {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--accent-primary)';
+                }
+            });
+        });
+
+        // ============================================
+        // PARALLAX EFFECT ON HERO
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero-content');
+            if (hero && window.innerWidth > 768) {
+                const scrolled = window.scrollY;
+                hero.style.transform = 'translateY(' + scrolled * 0.15 + 'px)';
+                hero.style.opacity = 1 - scrolled / 800;
+            }
+        });
+
+        // ============================================
+        // TYPING EFFECT FOR HERO BADGE
+        // ============================================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const badge = document.querySelector('.hero-badge');
+                if (badge) {
+                    const text = badge.textContent;
+                    badge.textContent = '';
+                    badge.style.opacity = '1';
+                    let i = 0;
+                    function typeWriter() {
+                        if (i < text.length) {
+                            badge.textContent += text.charAt(i);
+                            i++;
+                            setTimeout(typeWriter, 60);
+                        }
+                    }
+                    setTimeout(typeWriter, 2000);
+                }
+            }, 100);
+        });
+
+        // ============================================
+        // MAGNETIC BUTTON EFFECT (Desktop)
+        // ============================================
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.btn').forEach(function(btn) {
+                btn.addEventListener('mousemove', function(e) {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = 'translate(' + x * 0.15 + 'px, ' + y * 0.15 + 'px)';
+                });
+
+                btn.addEventListener('mouseleave', function() {
+                    btn.style.transform = '';
+                });
+            });
+        }
+
+        // ============================================
+        // TILT EFFECT ON SERVICE CARDS (Desktop)
+        // ============================================
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.service-card:not(.service-card-full)').forEach(function(card) {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width;
+                    const y = (e.clientY - rect.top) / rect.height;
+                    const tiltX = (y - 0.5) * 8;
+                    const tiltY = (x - 0.5) * -8;
+                    card.style.transform = 'perspective(1000px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg) translateY(-8px)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // ============================================
+        // INTERSECTION OBSERVER FOR PERFORMANCE
+        // ============================================
+        if ('IntersectionObserver' in window) {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) {
+                observer.observe(el);
+            });
+        }
+
+        // ============================================
+        // EASTER EGG: KONAMI CODE
+        // ============================================
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                document.body.style.transition = 'all 0.5s';
+                document.querySelectorAll('.accent-primary, .hero-title .highlight').forEach(function(el) {
+                    el.style.color = '#ff6b6b';
+                });
+                alert('You found the secret! You are clearly someone who pays attention to details. That is exactly the kind of reader every author dreams of having. - Evelyn');
+                konamiCode = [];
+            }
+        });
+
+        // ============================================
+        // CONSOLE EASTER EGG
+        // ============================================
+        console.log('%c📚 Evelyn Moore | Book Marketing Strategist', 'font-size: 20px; font-weight: bold; color: #c9a84c;');
+        console.log('%cHelping authors get their books seen, read, and sold.', 'font-size: 14px; color: #888;');
+        console.log('%c✉ evelynmoore243@gmail.com', 'font-size: 12px; color: #c9a84c;');
+
+    </script>
+
+</body>
+</html>
